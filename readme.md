@@ -1,6 +1,6 @@
 # Docker Demo
 
-I created this small Docker demo project as part of my tutor job for the course _Information Management & Systems Engineering_. The goal is to show the basics of setting up and using Docker.
+I use this small Docker demo project (created by my tutor-predecessor) as part of my tutor job for the course _Information Management & Systems Engineering_. The goal is to show the basics of setting up and using Docker.
 
 ## Start app
 
@@ -9,6 +9,12 @@ First, the Docker Deamon needs to be started, then the app can be started using
 ```sh
 docker-compose up
 ```
+or
+
+```sh
+docker-compose up -d
+```
+to start the container in the background.
 
 ## Dockerfile & Docker Compose
 
@@ -16,7 +22,7 @@ The Dockerfile sets up a python & flask web app:
 
 ```yaml
 FROM python:3.9
-..
+...
 RUN pip install redis flask
 ```
 
@@ -50,15 +56,21 @@ redis:
     - backend
 ```
 
-## / Route & hello counter
+## Route & hello counter
 
-The index route of the app counts and displays how often the page has been called.
+Visiting the route _/_ shows a counter that increments each time the page is loaded
 This is implemented in the _hello()_ function in the app.py.
 The route demonstrates the persistence of data across multiple starts of the app, this is made possible because a volume was attached to the backend.
-The data can be reset using:
+To reset the data (delete containers, remove all images used) use:
 
 ```sh
 docker-compose down --rmi all
+```
+
+or to delete containers, remove all named and anonymous volumes attached to the containers use:
+
+```sh
+docker-compose down -v
 ```
 
 ## Read-file route & Bind Mounts
